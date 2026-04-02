@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Livro</title>
+</head>
+<body>
+
+<h1>Criando Livro</h1>
+
+    <div>
+    <form id="fomrLivro">
+
+        <label>Id do Livro:</label>
+        <input type="number" id="idLivro"><br><br>
+
+        <label>Nome do Livro</label>
+        <input type="text" id="nomeLivro"><br><br>
+
+        <label>Descrição do Livro</label>
+        <input type="text" id="descricao"><br><br>
+
+        <label>Data Início</label>
+        <input type="date" id="dataInicio"><br><br>
+
+        <label>Data Fim</label>
+        <input type="text" id="dataFim"><br><br>
+
+        <label>Status: </label><br>
+        <select>
+            <option value="NAO_INICIADO">Não Iniciado</option>
+            <option value="EM_ANDAMENTO">Em Andamento</option>
+            <option value="CONCLUIDO">Concluido</option>
+        </select><br><br>
+
+        <label>ID do Autor:</label><br>
+        <input type="number" id="idAutor"><br><br>
+
+        <button type="button" onclick="criarLivro()">Criar Livro</button><br><br>
+        <button type="button" onclick="deletarLivro()">Deletar Livro</button><br><br>
+        <button type="button" onclick="atualizarLivro()">Atualizar Livro</button><br><br>
+
+    </form>
+
+        <h2>Lista de Livros</h2>
+        <ul id="listaLivros"></ul>
+
+        <script src="livro.js"></script>
+
+    </form>
+
+    </div>
+</body>
+</html>
