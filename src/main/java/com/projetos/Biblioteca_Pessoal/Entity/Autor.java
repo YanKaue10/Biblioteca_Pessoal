@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "autores")
@@ -22,6 +23,7 @@ public class Autor {
     private String nomeAutor;
 
     @OneToMany(mappedBy = "autor")
+    @JsonIgnore
     private List<Livro> livros;
 
 

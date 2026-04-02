@@ -16,12 +16,11 @@ public class LivroService {
     private final LivroRepository livroRepository;
     private final AutorRepository autorRepository;
 
-    public Livro criarlivro(Livro livro,Long autorId){
-        Autor autor = autorRepository.findById(autorId)
-                .orElseThrow(()-> new RuntimeException("Autor não encontrado"));
-
-        livro.setId(autorId);
-        return  livroRepository.save(livro);
+    public Livro criarLivro(Livro livro) {
+        Autor autor = autorRepository.findById(livro.getAutor().getId())
+                .orElseThrow(() -> new RuntimeException("Autor com id não encontrado"));
+        livro.setAutor(autor);
+        return livroRepository.save(livro);
     }
 
     public List<Livro> listarLivros(){
