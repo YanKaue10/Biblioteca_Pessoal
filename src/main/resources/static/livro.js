@@ -1,4 +1,4 @@
-const url = "http://localhost:8080/livros";
+const url = "http://localhost:8080/livro";
 
 // 🔥 CRIAR LIVRO (POST)
 async function criarLivro() {
@@ -15,12 +15,9 @@ async function criarLivro() {
 
     await fetch(url, {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(livro)
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(livro) // enviar objeto simples
     });
-
     listarLivros();
 }
 

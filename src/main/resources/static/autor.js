@@ -1,17 +1,14 @@
-const url = "http://localhost:8080/autores";
+const url = "http://localhost:8080/autor"; // sem /autores
 
-// 🔥 CRIAR AUTOR (POST)
 async function criarAutor() {
     const autor = {
         nomeAutor: document.getElementById("nomeAutor").value
     };
 
-    await fetch(url, {
+    await fetch("http://localhost:8080/autor", { // endpoint de POST único
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(autor)
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(autor) // enviar objeto simples
     });
 
     listarAutores();
